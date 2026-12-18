@@ -1,7 +1,19 @@
 # Armature home page
 
-A single static page: `index.html` (styles and the module-tab script are inline), the photos in `images/`, the logo files in `brand/`, the favicon and the bundled fonts in `fonts/`. `styles.css` is kept from the earlier design and is no longer loaded.
-No build step, no server code, no outside requests, so it works on any web host.
+Static pages, no build step and no server code:
+
+- `index.html`: the home page (its own styles are inline).
+- `terms/`, `privacy/`, `government/`, `notices/`: the legal pages. Don't edit them here: they are made by
+  `site/legal/build.mjs` in `Armature-Legal/legal-suite` and copied over.
+- `site.css`: fonts, colours and the footer, shared by every page. `site.js`: the home page's menus, module tour and
+  animations.
+- `fonts/`: Geist, Geist Mono and Newsreader (SIL Open Font License), served from the site itself, so a visit makes
+  no requests to anyone else. `images/`: photos (JPEG with a WebP copy), and `og.png`, the picture shown when the
+  page is shared.
+- `404.html`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `apple-touch-icon.png`.
+
+GitHub Pages can't send security headers, so the pages carry a Content-Security-Policy `<meta>` tag: scripts,
+styles, fonts and images come only from this site. Keep scripts in files (no inline `<script>`).
 
 ## Where it lives
 
@@ -24,4 +36,5 @@ Delete any existing `A` record for `@` (the GoDaddy "Parked" one) and any `CNAME
 `armaturelegal.com` then forwards to `www.armaturelegal.com`. After the DNS has taken effect (minutes to a few
 hours), tick **Enforce HTTPS** in the armature-site repo under Settings → Pages.
 
-To preview locally, open `index.html` in a browser.
+To preview locally, serve the folder (`python -m http.server`) and open http://localhost:8000. The pages use
+site-root paths (`/site.css`), so opening the file directly won't load them.
