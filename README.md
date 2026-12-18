@@ -2,14 +2,15 @@
 
 Static pages, no build step and no server code:
 
-- `index.html`: the home page (its own styles are inline).
+- `index.html`: the home page, laid out as a case file with exhibits (its own styles are inline; no script).
 - `terms/`, `privacy/`, `government/`, `notices/`: the legal pages. Don't edit them here: they are made by
   `site/legal/build.mjs` in `Armature-Legal/legal-suite` and copied over.
-- `site.css`: fonts, colours and the footer, shared by every page. `site.js`: the home page's menus, module tour and
-  animations.
-- `fonts/`: Geist, Geist Mono and Newsreader (SIL Open Font License), served from the site itself, so a visit makes
-  no requests to anyone else. `images/`: photos (JPEG with a WebP copy), and `og.png`, the picture shown when the
-  page is shared.
+- `site.css`: fonts, colours, the skip link and the footer, shared by every page.
+- `fonts/`: Geist, Geist Mono and Newsreader (SIL Open Font License) and TeX Gyre Schola (GUST Font License, the
+  home page's type), served from the site itself, so a visit makes no requests to anyone else.
+- `images/`: screenshots of the apps (WebP, full size and 760 wide), taken from the wiki's screenshots with every
+  name, judge and courtroom made up; the founder's photo (JPEG with a WebP copy); and `og.png`, the picture shown
+  when the page is shared.
 - `404.html`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `apple-touch-icon.png`.
 
 GitHub Pages can't send security headers, so the pages carry a Content-Security-Policy `<meta>` tag: scripts,
