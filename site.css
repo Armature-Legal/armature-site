@@ -1,0 +1,33 @@
+/* Shared by the home page and the legal pages: fonts, colours, the skip link and the footer. */
+@font-face{font-family:Geist;src:url(/fonts/geist.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(/fonts/geist-mono.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:Newsreader;src:url(/fonts/newsreader-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Newsreader;src:url(/fonts/newsreader-italic-300.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --ink-0:#0D1013;--ink:#121518;--ink-2:#1A1E21;--ink-3:#22282C;--ink-rule:#2C3237;--ink-4:#3A4146;--ink-line:#4A5257;
+  --on-ink:#E6E8E8;--on-ink-1:#DCE0E1;--on-ink-2:#B0B6BA;--on-ink-3:#9BA3A7;--on-ink-4:#8A9196;
+  --paper:#FAFAFC;--white:#FFFFFF;--text:#22272B;--text-2:#4E555B;--text-3:#5E656B;--doc:#2C3237;
+  --rule:#CDD1D5;--rule-2:#BCC2C6;--rule-3:#E1E3E6;--mock:#D5D8D8;--mock-rule:#C4C9CC;--sheet:#EEF0F2;
+  --teal:#2F5D62;--teal-light:#7DBDC2;--tint:#E2EDEE;--mark:#CFE2E3;--brass:#C8A46E;
+  --sans:Geist,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--serif:Newsreader,Georgia,serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+::selection{background:var(--mark);color:var(--ink)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+
+.skip{position:absolute;left:16px;top:-80px;z-index:10;padding:12px 18px;border-radius:999px;background:var(--on-ink);color:var(--ink);font:500 15px/1 var(--sans);text-decoration:none}
+.skip:focus{top:16px}
+
+.site-foot{background:var(--ink);color:var(--on-ink-4);border-top:1px solid var(--ink-rule);font:14px/1.5 var(--sans)}
+.site-foot .foot{max-width:1320px;margin:0 auto;padding:28px 48px 36px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:20px 48px}
+.site-foot p{margin:8px 0 0}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:4px 48px}
+.site-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:24px}
+.site-foot a{display:inline-block;padding:8px 0;color:var(--on-ink-3);text-decoration:none}
+.site-foot a:hover{color:var(--on-ink);text-decoration:underline;text-underline-offset:3px}
+.site-foot a[aria-current]{color:var(--on-ink)}
+@media (max-width:767px){.site-foot .foot{padding:24px 20px 32px}}
+@media print{.skip,.site-foot{display:none}}
