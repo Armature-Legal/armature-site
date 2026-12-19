@@ -7,7 +7,7 @@
   <meta name="description" content="Case management, court documents, evidence and trial presentation for state's attorneys, public defenders and private trial lawyers. Armature Jury Instructions is open now.">
   <meta name="theme-color" content="#121518">
   <link rel="canonical" href="https://www.armaturelegal.com/">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://app.armaturelegal.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Armature">
@@ -93,6 +93,22 @@ h1,h2{font-weight:400;margin:0}
 .mounted .shot{position:relative;box-shadow:0 24px 40px -24px rgba(18,21,24,.45)}
 figure{margin:0;min-width:0}
 
+/* The demo request */
+.close{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:56px 80px;align-items:start}
+.demo{background:var(--night-2);border:1px solid var(--night-rule);padding:36px 36px 32px;font-family:var(--sans)}
+.demo h3{margin:0 0 24px;font:400 28px/1.15 var(--book);color:#FFFFFF}
+.field{margin-bottom:20px}
+.field label{display:block;margin-bottom:8px;font-size:15px;font-weight:500;color:var(--night-text)}
+.field label span{font-weight:400;color:var(--night-text-2)}
+.field input,.field textarea{display:block;width:100%;box-sizing:border-box;min-height:52px;padding:13px 14px;border:1px solid var(--night-text-2);border-radius:0;background:var(--night);color:#FFFFFF;font:17px/1.45 var(--sans)}
+.field textarea{resize:vertical;min-height:120px}
+.field input:focus-visible,.field textarea:focus-visible{outline-offset:0;border-color:var(--night-focus)}
+.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.demo .btns{margin-top:28px}
+.demo button.btn{border:0;cursor:pointer;font:inherit}
+.demo-note{margin:20px 0 0;font-size:14px;line-height:1.5;color:var(--night-text-2)}
+.demo-note a{color:var(--night-text)}
+
 /* Layout rows */
 .row{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
 .row>*{min-width:0}
@@ -144,6 +160,7 @@ figure{margin:0;min-width:0}
   .tabs{overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut));padding:0 var(--gut)}
   .tabs::-webkit-scrollbar{display:none}
   .offices{grid-template-columns:minmax(0,1fr)}
+  .close{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:700px){
   :root{--gut:20px}
@@ -156,6 +173,7 @@ figure{margin:0;min-width:0}
   .row{gap:40px}
   .sticker{min-width:96px}
   .sticker b{font-size:26px}
+  .demo{padding:28px 20px 24px;margin:0 calc(-1 * var(--gut) + 8px)}
   /* The docket becomes one entry under another */
   .docket thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .docket table,.docket tbody,.docket tr,.docket td{display:block;width:auto !important}
@@ -184,7 +202,7 @@ figure{margin:0;min-width:0}
 </a>
 <div class="head-links">
 <a href="https://core.armaturelegal.com">Sign in to the alpha</a>
-<a class="btn btn-white btn-sm" href="mailto:sales@armaturelegal.com?subject=Armature%20demo">Request a demo</a>
+<a class="btn btn-white btn-sm" href="#contact">Request a demo</a>
 </div>
 </div>
 <nav class="tabs" aria-label="Sections">
@@ -209,7 +227,7 @@ figure{margin:0;min-width:0}
 <h1 class="h1" id="hero-title">Everything in a criminal case, kept in one file.</h1>
 <p class="lede">Case management, court documents, evidence and trial presentation for state's attorneys, public defenders and private trial lawyers. Enter a name, a charge or an exhibit once; it follows the case to verdict.</p>
 <div class="btns" style="margin-top:36px">
-<a class="btn btn-ink" href="mailto:sales@armaturelegal.com?subject=Armature%20demo">Request a demo</a>
+<a class="btn btn-ink" href="#contact">Request a demo</a>
 <a class="btn btn-line" href="#jury-instructions">See Jury Instructions, open now</a>
 </div>
 </div>
@@ -343,17 +361,26 @@ figure{margin:0;min-width:0}
 </div>
 </section>
 
-<!-- Close -->
+<!-- Close: the demo request (posts to app.armaturelegal.com/demo-request, which emails sales@) -->
 <section class="sec dark" id="contact" aria-labelledby="close-title">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:40px">
-<div style="flex:1 1 520px">
+<div class="close">
+<div class="close-text">
 <h2 id="close-title" style="font-size:clamp(36px,4vw,58px);line-height:1.06;max-width:16ch">See it with your own cases.</h2>
-<p class="lede" style="margin-top:20px;max-width:48ch">We'll walk your office through the alpha, then invite you in. Jury Instructions you can start today. For partnership and investment, write to <a href="mailto:info@armaturelegal.com?subject=Partnership%20and%20investment" style="color:var(--night-text)">info@armaturelegal.com</a>.</p>
+<p class="lede" style="margin-top:20px;max-width:44ch">Tell us about your office and we'll walk you through the alpha, then invite you in. Jury Instructions you can start today.</p>
+<div class="btns" style="margin-top:32px"><a class="btn btn-ghost" href="https://app.armaturelegal.com/welcome">Open Jury Instructions</a></div>
+<p class="caption" style="margin-top:32px;max-width:44ch">For partnership and investment, write to <a href="mailto:info@armaturelegal.com?subject=Partnership%20and%20investment" style="color:var(--night-text)">info@armaturelegal.com</a>.</p>
 </div>
-<div class="btns">
-<a class="btn btn-white" href="mailto:sales@armaturelegal.com?subject=Armature%20demo">Request a demo</a>
-<a class="btn btn-ghost" href="https://app.armaturelegal.com/welcome">Open Jury Instructions</a>
-</div>
+<form class="demo" action="https://app.armaturelegal.com/demo-request" method="post" aria-labelledby="demo-title">
+<h3 id="demo-title">Request a demo</h3>
+<div class="field"><label for="d-name">Name</label><input id="d-name" name="name" autocomplete="name" maxlength="120" required></div>
+<div class="field"><label for="d-email">Work email</label><input id="d-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+<div class="field"><label for="d-office">Office or agency</label><input id="d-office" name="office" autocomplete="organization" maxlength="200" required></div>
+<div class="field"><label for="d-role">Your role <span>(optional)</span></label><input id="d-role" name="role" autocomplete="organization-title" maxlength="120"></div>
+<div class="field"><label for="d-message">What would you like to see? <span>(optional)</span></label><textarea id="d-message" name="message" rows="4" maxlength="4000"></textarea></div>
+<div class="trap" aria-hidden="true"><label for="d-website">Leave this empty</label><input id="d-website" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="btns"><button class="btn btn-white" type="submit">Send the request</button></div>
+<p class="demo-note">We use these details only to reply about a demo. They reach our sales inbox by email and aren't added to any mailing list. Or email <a href="mailto:sales@armaturelegal.com?subject=Armature%20demo">sales@armaturelegal.com</a>.</p>
+</form>
 </div>
 </section>
 

@@ -3,6 +3,9 @@
 Static pages, no build step and no server code:
 
 - `index.html`: the home page, laid out as a case file with exhibits (its own styles are inline; no script).
+- The demo request form at the foot of the home page (`#contact`) posts to `https://app.armaturelegal.com/demo-request`,
+  which emails sales@ through Postmark (`jury_instructions/ipi_app/demo_request.py` in legal-suite) and then sends the
+  person to `demo/sent/`. That's why the home page's `form-action` allows `app.armaturelegal.com`.
 - `terms/`, `privacy/`, `government/`, `notices/`: the legal pages. Don't edit them here: they are made by
   `site/legal/build.mjs` in `Armature-Legal/legal-suite` and copied over.
 - `site.css`: fonts, colours, the skip link and the footer, shared by every page.
@@ -11,10 +14,11 @@ Static pages, no build step and no server code:
 - `images/`: screenshots of the apps (WebP, full size and 760 wide), taken from the wiki's screenshots with every
   name, judge and courtroom made up; the founder's photo (JPEG with a WebP copy); and `og.png`, the picture shown
   when the page is shared.
+- `demo/sent/`: where the demo form lands once the request is sent (not in the sitemap).
 - `404.html`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `apple-touch-icon.png`.
 
 GitHub Pages can't send security headers, so the pages carry a Content-Security-Policy `<meta>` tag: scripts,
-styles, fonts and images come only from this site. Keep scripts in files (no inline `<script>`).
+styles, fonts and images come only from this site, and forms post only to this site or the demo form's address. Keep scripts in files (no inline `<script>`).
 
 ## Where it lives
 
